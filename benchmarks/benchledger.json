@@ -1,6 +1,6 @@
 {
   "benchledger_web_version": "0.8.2",
-  "generated_at": "2026-11-23T13:28:05.172Z",
+  "generated_at": "2026-11-30T14:41:31.878Z",
   "site": {
     "title": "Clapeyron.jl BenchLedger",
     "description": "Benchmark history for Clapeyron.jl"
@@ -11,9 +11,9 @@
       "name": "Clapeyron.jl",
       "description": "Benchmark history for Clapeyron.jl",
       "url": "./data/benchledger.sqlite",
-      "sha256": "f5388994194eaf1f86fe3b1f730d3df5fdf4585402c951d7caba877733cd956a",
-      "size_bytes": 14163968,
-      "packed_at": "2026-11-23T13:28:05.172Z",
+      "sha256": "5cadb7e6f91ac5aebd832675d63368d8cbda8a624ada357ad55d00957c3a545f",
+      "size_bytes": 14483456,
+      "packed_at": "2026-11-30T14:41:31.878Z",
       "metadata_preview": {
         "name": "Clapeyron.jl",
         "project_url": "https://github.com/ClapeyronThermo/Clapeyron.jl",
