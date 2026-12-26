@@ -19,6 +19,7 @@ isnothing(first_results) && (first_results = NamedTuple[])
 guard_benchmark(benchmark_path("steady_state")) do
     add_all_benchmarks!(Suite)
     add_cosmosac_benchmarks!(Suite)
+    add_free_energy_benchmarks!(Suite)
 end
 
 tune!(Suite; seconds=2.0)
