@@ -12,6 +12,8 @@ Benchmark infrastructure and historical performance tracking for [Clapeyron.jl](
 | GERG2008 gas mixture | methane / nitrogen / carbon dioxide / ethane, `z = [0.85, 0.05, 0.05, 0.05]` | `p = 5.0e6 Pa`, `T = 300.0 K` | GERG2008 |
 | Pure water | water, `z = [1.0]` | `p = 1.0e5 Pa` | IAPWS95 |
 | Electrolyte aqueous NaCl | water / sodium / chloride, `z = [0.9652224930507841, 0.0173887534746079, 0.0173887534746079]`, `m = [1.0] mol/kg` | `p = 1.0e5 Pa`, `T = 298.15 K` | ePCSAFT |
+| Ternary mixture for excess Gibbs free energy | water / ethanol / acetonitrile, `z = [0.2, 0.3, 0.5]` | `p = 1.0e5 Pa`, `T = 313.15 K` | COSMOSAC10 (`puremodel=BasicIdeal()`) |
+| Dilute vapour for Helmholtz and Gibbs free energies | Same composition as the common multicomponent mixture | `p₀ = 1.0e5 Pa`, `T₀ = 500.0 K` | PR (`idealmodel=ReidIdeal`) |
 
 ## First-Call Benchmark Coverage
 
@@ -47,6 +49,16 @@ Benchmark infrastructure and historical performance tracking for [Clapeyron.jl](
 | `mean_ionic_activity_coefficient` | `default`                                   | ePCSAFT                                                                                                                                                 |
 | `osmotic_coefficient`             | `default`                                   | ePCSAFT                                                                                                                                                 |
 | `osmotic_coefficient_sat`         | `default`                                   | ePCSAFT                                                                                                                                                 |
+| `excess_gibbs_free_energy`        | `default`, `ForwardDiff.gradient`, `ForwardDiff.hessian` | COSMOSAC10 |
+| `eos`                             | `default`, `ForwardDiff.gradient`, `ForwardDiff.hessian` | PR |
+| `eos_res`                         | `default`, `ForwardDiff.gradient`, `ForwardDiff.hessian` | PR |
+| `gibbs_free_energy`               | `default`, `ForwardDiff.gradient`, `ForwardDiff.hessian` | PR |
+
+For these four free-energy functions, `default` evaluates the function value. ForwardDiff computes gradients and Hessians with respect to all component mole amounts and the following scaled variables.
+
+- `excess_gibbs_free_energy` uses `T / (300 K)` at fixed pressure.
+- `eos` and `eos_res` use `V / V₀` and `T / T₀`. The suite computes the reference vapour volume `V₀` once at `p₀` and `T₀` before timing either function.
+- `gibbs_free_energy` uses `p / p₀` and `T / T₀`.
 
 ### By source file
 
@@ -56,3 +68,4 @@ Benchmark infrastructure and historical performance tracking for [Clapeyron.jl](
 | `benchmark/bulk_properties.jl`         | `PH.temperature/two-phase`<br>`PH.temperature/liquid-phase`<br>`PH.temperature/vapour-phase`<br>`PH.entropy/two-phase`<br>`PH.entropy/liquid-phase`<br>`PH.entropy/vapour-phase`<br>`volume/liquid-phase`<br>`volume/vapour-phase`<br>`enthalpy/liquid-phase`<br>`enthalpy/vapour-phase`<br>`isobaric_heat_capacity/liquid-phase`<br>`isobaric_heat_capacity/vapour-phase`<br>`speed_of_sound/liquid-phase`<br>`speed_of_sound/vapour-phase`<br>`joule_thomson_coefficient/vapour-phase` |
 | `benchmark/single_phase_properties.jl` | `saturation_temperature/default`<br>`saturation_pressure/default` |
 | `benchmark/electrolyte_properties.jl`  | `volume/liquid-phase`<br>`mean_ionic_activity_coefficient/default`<br>`osmotic_coefficient/default`<br>`osmotic_coefficient_sat/default` |
+| `benchmark/activity_properties.jl`     | `excess_gibbs_free_energy/default`<br>`excess_gibbs_free_energy/ForwardDiff.gradient`<br>`excess_gibbs_free_energy/ForwardDiff.hessian`<br>`eos/default`<br>`eos/ForwardDiff.gradient`<br>`eos/ForwardDiff.hessian`<br>`eos_res/default`<br>`eos_res/ForwardDiff.gradient`<br>`eos_res/ForwardDiff.hessian`<br>`gibbs_free_energy/default`<br>`gibbs_free_energy/ForwardDiff.gradient`<br>`gibbs_free_energy/ForwardDiff.hessian` |
